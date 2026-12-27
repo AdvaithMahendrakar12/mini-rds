@@ -17,5 +17,7 @@ One entry per session.
 - **Decided:** no in-memory queue before the log. It adds no durability (a crash
   loses the queue too). What protects data is replying OK only after fsync.
   The queue idea comes back later as group commit, for speed.
-- **Broke:** nothing yet.
+- **Broke (on purpose):** commented out `Sync()` in `Append`; the power-loss
+  test failed with 0 of 3 records, while the faultfs self-test still passed.
+- **Also:** Dockerfile and GitHub Actions CI; module renamed to match the repo.
 - **Learned:** _(yours to fill in)_
