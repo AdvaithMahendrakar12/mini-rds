@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/AdvaithMahendrakar12/minirds/internal/wal"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/wal"
 )
 
 // Store is a durable key-value store. It is safe for concurrent use.

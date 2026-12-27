@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then echo "Run gofmt on:"; echo "$unformatted"; exit 1; fi
+
+      - name: vet
+        run: go vet ./...
+
+      # -race catches two goroutines touching the same memory without a lock.
+      # It needs cgo, which is why it runs here on Linux and not on Windows.
+      - name: test
+        run: go test -race -count=1 ./...
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: build image
+        run: docker build -t minirds:ci .
+      # Write a key, restart the container, and read the key back.
+      - name: restart smoke test
+        run: |
+          docker volume create minirds-data
+          docker run -d --name db -p 8080:8080 -v minirds-data:/data minirds:ci
+          for i in $(seq 1 20); do curl -fs localhost:8080/healthz && break; sleep 0.5; done
+          curl -fs -X PUT --data 'hello' localhost:8080/kv/smoke
+          docker restart db
+          for i in $(seq 1 20); do curl -fs localhost:8080/healthz && break; sleep 0.5; done
+          test "$(curl -fs localhost:8080/kv/smoke)" = "hello"

@@ -13,9 +13,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/AdvaithMahendrakar12/minirds/internal/server"
-	"github.com/AdvaithMahendrakar12/minirds/internal/store"
-	"github.com/AdvaithMahendrakar12/minirds/internal/wal"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/server"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/store"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/wal"
 )
 
 func main() {

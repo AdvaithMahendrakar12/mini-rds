@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/AdvaithMahendrakar12/minirds/internal/store"
-	"github.com/AdvaithMahendrakar12/minirds/internal/wal"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/store"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/wal"
 )
 
 func TestStateSurvivesRestart(t *testing.T) {

@@ -1,0 +1,8 @@
+.git
+bin/
+data/
+docs/
+*.test
+*.out
+.env
+CLAUDE.local.md

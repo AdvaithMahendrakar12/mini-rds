@@ -12,7 +12,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/AdvaithMahendrakar12/minirds/internal/store"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/store"
 )
 
 const maxValueBytes = 1 << 20 // 1 MiB

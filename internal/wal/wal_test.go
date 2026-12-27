@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/AdvaithMahendrakar12/minirds/internal/faultfs"
-	"github.com/AdvaithMahendrakar12/minirds/internal/wal"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/faultfs"
+	"github.com/AdvaithMahendrakar12/mini-rds/internal/wal"
 )
 
 // openCollect opens the log at path and returns it plus every replayed record.
